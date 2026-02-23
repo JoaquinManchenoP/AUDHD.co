@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 
@@ -19,10 +19,19 @@ export default function NewsletterForm({
     "idle" | "loading" | "success" | "error"
   >("idle");
 
+  useEffect(() => {
+    if (customFields?.lead_source) {
+      console.log("[Newsletter] lead_source:", customFields.lead_source);
+    }
+  }, [customFields]);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setStatus("loading");
     console.log("[Newsletter] Submitted email:", email);
+    if (customFields?.lead_source) {
+      console.log("[Newsletter] Submitting with lead_source:", customFields.lead_source);
+    }
 
     try {
       const res = await fetch("/api/subscribe", {
