@@ -12,6 +12,16 @@ const SITE_URL = "https://autisticadhd.co";
 
 const SLUG_FIELDS = ["slug", "uid", "handle", "permalink"];
 
+function toLeadSource(value: string): string {
+  return value
+    .toLowerCase()
+    .trim()
+    .replace(/[^a-z0-9]+/g, "_")
+    .replace(/^_+|_+$/g, "")
+    .replace(/_+/g, "_")
+    .slice(0, 80);
+}
+
 function normalizeGuide(item: any) {
   if (!item) return null;
   const attrs = item?.attributes;
@@ -304,6 +314,9 @@ export default async function GuidePage({
     extractText(guide.guideFullDescription) ||
     extractText(guide.guideCardDescription) ||
     "";
+  const leadSourceBase =
+    extractText(guide.guideTitle) || guide.slug || String(guide.id || "guide");
+  const leadSource = `guide_${toLeadSource(leadSourceBase) || "default"}`;
 
   const imageUrl =
     resolveMediaUrl(guide?.Image) ||
@@ -351,7 +364,7 @@ export default async function GuidePage({
           {/* Inline subscribe form (client component) with lead_source override */}
           <div className="mt-4 sm:mt-6">
             <NewsletterForm
-              customFields={{ lead_source: "lead_magnet" }}
+              customFields={{ lead_source: leadSource }}
               redirectOnSuccess={true}
             />
           </div>
