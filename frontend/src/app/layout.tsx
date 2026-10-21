@@ -1,19 +1,19 @@
 import type { Metadata } from "next";
-import { Comic_Neue, Fredoka } from "next/font/google";
+import { Nunito, Fredoka } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import Layout from "@/components/layout/Layout";
 // import StrapiConnectivityProbe from "@/components/debug/StrapiConnectivityProbe";
 
-const comicNeue = Comic_Neue({
+const nunito = Nunito({
   subsets: ["latin"],
-  weight: ["300", "400", "700"],
-  variable: "--font-comic-neue",
+  weight: ["500", "700", "800"],
+  variable: "--font-nunito",
 });
 
 const fredoka = Fredoka({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["500", "600", "700"],
   variable: "--font-fredoka",
 });
 
@@ -71,7 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${comicNeue.variable} ${fredoka.variable}`}
+      className={`${nunito.variable} ${fredoka.variable}`}
       suppressHydrationWarning
     >
       <head>

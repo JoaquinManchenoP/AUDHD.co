@@ -25,13 +25,13 @@ interface BlogPost {
 // Function to render blog post body content
 const renderBlogPostBody = (body: any): React.ReactNode => {
   if (!body || !Array.isArray(body)) {
-    return <p className="text-gray-500">No content available.</p>;
+    return <p className="text-ink-faint font-medium">No content available.</p>;
   }
 
   return body.map((block: any, index: number) => {
     if (block.type === "paragraph" && block.children) {
       return (
-        <p key={index} className="mb-4 text-gray-700 leading-relaxed">
+        <p key={index} className="mb-4 text-ink-soft font-medium leading-relaxed">
           {block.children?.map((child: any, childIndex: number) => (
             <span key={childIndex}>{child.text}</span>
           ))}
@@ -51,15 +51,20 @@ export default function BlogPostClient({ blogPost }: BlogPostClientProps) {
     <div className="relative">
       {/* Main Content */}
       <div className="max-w-[1050px] mx-auto">
-        <div className="max-w-[650px] mx-auto px-4 py-8 md:py-16">
+        <motion.div
+          initial={{ opacity: 0, y: 14 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-[650px] mx-auto px-4 py-8 md:py-16"
+        >
           {/* Back to Blog Link */}
           <div className="mb-8">
             <Link
               href="/blog"
-              className="inline-flex items-center text-[#fcc029] hover:text-[#fcc029]/80 transition-colors"
+              className="inline-flex items-center gap-1.5 text-ink font-extrabold text-sm hover:gap-2.5 transition-all"
             >
               <svg
-                className="w-4 h-4 mr-2"
+                className="w-4 h-4"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -77,13 +82,13 @@ export default function BlogPostClient({ blogPost }: BlogPostClientProps) {
 
           {/* Blog Post Header */}
           <header className="mb-12">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-gray-900 mb-6">
+            <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-ink mb-6 leading-tight">
               {blogPost.blogPostTitle}
             </h1>
-            <p className="text-xl text-gray-600 mb-4">
+            <p className="text-xl text-ink-soft font-medium mb-4">
               {blogPost.blogPostDescription}
             </p>
-            <div className="text-sm text-gray-500">
+            <div className="text-sm font-bold text-ink-faint">
               Published on {new Date(blogPost.publishedAt).toLocaleDateString()}
             </div>
           </header>
@@ -94,13 +99,13 @@ export default function BlogPostClient({ blogPost }: BlogPostClientProps) {
           </article>
 
           {/* Back to Blog Button */}
-          <div className="mt-12 pt-8 border-t border-gray-200">
+          <div className="mt-12 pt-8 border-t-2 border-edge">
             <Link
               href="/blog"
-              className="inline-flex items-center px-6 py-3 bg-[#fcc029] text-white rounded-lg hover:bg-[#fcc029]/90 transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-primary text-ink font-extrabold rounded-2xl hover:shadow-lg hover:-translate-y-0.5 transition-all duration-300"
             >
               <svg
-                className="w-4 h-4 mr-2"
+                className="w-4 h-4"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
@@ -115,7 +120,7 @@ export default function BlogPostClient({ blogPost }: BlogPostClientProps) {
               Back to Blog
             </Link>
           </div>
-        </div>
+        </motion.div>
       </div>
 
       {/* Newsletter - Desktop */}
@@ -124,10 +129,10 @@ export default function BlogPostClient({ blogPost }: BlogPostClientProps) {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="bg-white border border-gray-100 shadow-lg rounded-xl overflow-hidden"
+          className="bg-white border-2 border-edge shadow-card rounded-[22px] overflow-hidden"
         >
-          <div className="bg-gradient-to-r from-[#fcc029]/10 via-[#fcc029]/5 to-transparent p-6">
-            <p className="text-base font-medium text-gray-900 mb-3">
+          <div className="bg-chip-yellow p-6">
+            <p className="text-base font-bold text-ink mb-3">
               For more strategies and lessons on ADHD and Autism, subscribe to
               my weekly newsletter.
             </p>
@@ -137,14 +142,14 @@ export default function BlogPostClient({ blogPost }: BlogPostClientProps) {
       </div>
 
       {/* Newsletter - Mobile */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t border-gray-100 p-4 z-10">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white shadow-float border-t-2 border-edge p-4 z-10">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="bg-gradient-to-r from-[#fcc029]/10 via-[#fcc029]/5 to-transparent p-4"
+          className="bg-chip-yellow rounded-2xl p-4"
         >
-          <p className="text-base font-medium text-gray-900 mb-3">
+          <p className="text-base font-bold text-ink mb-3">
             Want more insights, faster, straight to your inbox?
           </p>
           <NewsletterForm />

@@ -88,41 +88,36 @@ export default function BioSection() {
         filter: useTransform(blur, (value) => `blur(${value}px)`),
       }}
     >
-      <div className="sticky top-8">
-        <div className="flex flex-col w-full">
-          <div>
+      <div className="sticky top-24">
+        <div className="bg-card border-2 border-edge rounded-[22px] p-6 flex flex-col w-full">
+          <div className="w-[72px] h-[72px] rounded-2xl overflow-hidden border-2 border-edge">
             <Image
               src="/logo.jpg"
               alt="AuDHD Brain Logo"
-              width={120}
-              height={120}
-              className="object-cover rounded-lg hover:scale-105 transition-transform duration-300 -ml-2"
+              width={72}
+              height={72}
+              className="object-cover w-full h-full hover:scale-110 transition-transform duration-300"
               priority
             />
           </div>
 
-          <div className="mt-8 w-full">
+          <div className="mt-5 w-full">
             <div className="space-y-3">
-              <div className="flex items-center gap-32">
-                <Link
-                  href="#"
-                  className="font-medium text-xl hover:text-primary"
-                >
-                  <h3 className="font-bold text-[25px]">AuDHD.co</h3>
-                </Link>
-              </div>
-              <div className="space-y-3">
-                <div className="text-gray-700">
-                  <p className="font-bold mb-2">Hi there I'm JJ 👋</p>
-                  <p className="pb-2 pt-2">
-                    Getting diagnosed with ADHD and Autism helped me understand
-                    why I am the way I am.{" "}
-                  </p>
-                  <p>
-                    Now I share what I've learned about working with my brain,
-                    hoping it helps others too.
-                  </p>
-                </div>
+              <Link href="#" className="inline-block">
+                <h3 className="font-display font-semibold text-[19px] text-ink hover:text-primary-deep transition-colors">
+                  AuDHD.co
+                </h3>
+              </Link>
+              <div className="text-ink-soft text-[14px] leading-relaxed font-medium">
+                <p className="font-bold text-ink mb-2">Hi there I'm JJ 👋</p>
+                <p className="pb-2">
+                  Getting diagnosed with ADHD and Autism helped me understand
+                  why I am the way I am.
+                </p>
+                <p>
+                  Now I share what I've learned about working with my brain,
+                  hoping it helps others too.
+                </p>
               </div>
             </div>
           </div>

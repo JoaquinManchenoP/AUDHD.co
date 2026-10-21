@@ -1,13 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap");
-
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 @layer base {
   body {
-    @apply text-gray-900 bg-white;
+    @apply text-ink-soft bg-white;
   }
 
   h1,
@@ -16,33 +13,44 @@
   h4,
   h5,
   h6 {
-    @apply font-display text-gray-900;
+    @apply font-display text-ink;
+  }
+
+  ::selection {
+    background: #ffd559;
+    color: #2a2a2a;
   }
 }
 
 @layer components {
   .font-display {
-    font-family: "DM Sans", sans-serif;
+    font-family: var(--font-fredoka), "Fredoka", sans-serif;
   }
 
   .btn-primary {
-    @apply bg-primary text-gray-900 px-6 py-3 rounded-lg font-medium 
-           hover:bg-opacity-90 hover:scale-[1.02] hover:shadow-lg
+    @apply bg-primary text-ink px-6 py-3 rounded-2xl font-extrabold font-sans
+           hover:shadow-lg hover:-translate-y-0.5
+           active:translate-y-0 active:scale-[0.98]
            transition-all duration-300 ease-out;
   }
 
   .link-hover {
-    @apply relative after:absolute after:bottom-0 after:left-0 
+    @apply relative after:absolute after:bottom-0 after:left-0
            after:w-full after:h-[2px] after:bg-primary
-           after:origin-left after:scale-x-0 
+           after:origin-left after:scale-x-0
            hover:after:scale-x-100 after:transition-transform
            after:duration-300 after:ease-out;
   }
 
   .card-hover {
     @apply transition-all duration-300 ease-out
-           hover:shadow-xl hover:shadow-gray-100/50
-           hover:translate-y-[-4px] hover:border-primary/30;
+           hover:shadow-card hover:-translate-y-1 hover:border-primary/50;
+  }
+
+  .highlight-marker {
+    background: #ffd559;
+    padding: 0 12px;
+    border-radius: 10px;
   }
 }
 

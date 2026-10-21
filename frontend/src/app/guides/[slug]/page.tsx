@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
 import NewsletterForm from "@/components/forms/NewsletterForm";
+import FadeInSection from "@/components/FadeInSection";
 
 const STRAPI_URL = (
   process.env.STRAPI_URL ||
@@ -327,49 +328,51 @@ export default async function GuidePage({
 
   return (
     <div className="max-w-[1100px] mx-auto px-4 py-6 sm:py-10 md:py-16">
-      {/* Hero section */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 md:gap-10 items-start">
-        {/* Left: Cover/Image */}
-        <div className="flex justify-center pt-2">
-          <div className="bg-gray-50 border border-gray-200 rounded-xl overflow-hidden shadow-sm w-full max-w-[600px] mx-auto">
-            {imageUrl ? (
-              <div className="w-full" style={{ aspectRatio: "1200/670" }}>
-                <img
-                  src={imageUrl}
-                  alt={title}
-                  className="w-full h-full object-cover"
-                  width={1200}
-                  height={670}
+      <FadeInSection>
+        {/* Hero section */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 md:gap-10 items-start">
+          {/* Left: Cover/Image */}
+          <div className="flex justify-center pt-2">
+            <div className="bg-card border-2 border-edge rounded-[22px] overflow-hidden shadow-card w-full max-w-[600px] mx-auto">
+              {imageUrl ? (
+                <div className="w-full" style={{ aspectRatio: "1200/670" }}>
+                  <img
+                    src={imageUrl}
+                    alt={title}
+                    className="w-full h-full object-cover"
+                    width={1200}
+                    height={670}
+                  />
+                </div>
+              ) : (
+                <div
+                  className="w-full bg-edge animate-pulse"
+                  style={{ aspectRatio: "1200/670" }}
                 />
-              </div>
-            ) : (
-              <div
-                className="w-full bg-gray-100 animate-pulse"
-                style={{ aspectRatio: "1200/670" }}
+              )}
+            </div>
+          </div>
+
+          {/* Right: Title, subtitle, form */}
+          <div>
+            <h1 className="font-display text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-ink">
+              {title}
+            </h1>
+
+            <p className="mt-4 sm:mt-6 text-ink-soft font-medium text-sm sm:text-base md:text-lg whitespace-pre-wrap">
+              {description || ""}
+            </p>
+
+            {/* Inline subscribe form (client component) with lead_source override */}
+            <div className="mt-4 sm:mt-6">
+              <NewsletterForm
+                customFields={{ lead_source: leadSource }}
+                redirectOnSuccess={true}
               />
-            )}
+            </div>
           </div>
         </div>
-
-        {/* Right: Title, subtitle, form */}
-        <div>
-          <h1 className="font-display text-2xl xs:text-3xl sm:text-4xl md:text-5xl font-bold leading-tight text-gray-900">
-            {title}
-          </h1>
-
-          <p className="mt-4 sm:mt-6 text-gray-700 text-sm sm:text-base md:text-lg whitespace-pre-wrap">
-            {description || ""}
-          </p>
-
-          {/* Inline subscribe form (client component) with lead_source override */}
-          <div className="mt-4 sm:mt-6">
-            <NewsletterForm
-              customFields={{ lead_source: leadSource }}
-              redirectOnSuccess={true}
-            />
-          </div>
-        </div>
-      </div>
+      </FadeInSection>
 
       {/* Body (optional extra content can be added below) */}
     </div>

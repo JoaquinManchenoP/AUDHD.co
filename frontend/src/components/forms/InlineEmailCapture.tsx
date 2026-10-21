@@ -37,7 +37,7 @@ export default function InlineEmailCapture() {
           id="email"
           name="email"
           required
-          className="flex-1 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-[#fcc029] focus:border-[#fcc029] transition-colors placeholder-gray-400 text-sm"
+          className="flex-1 px-3.5 py-2.5 bg-card border-2 border-[#EFEFE9] rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all placeholder-ink-faint text-sm"
           placeholder="your@email.com"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -45,7 +45,7 @@ export default function InlineEmailCapture() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="bg-[#fcc029] text-white font-medium py-2 px-4 rounded-lg hover:bg-[#fcc029]/90 active:scale-98 transition-all duration-300 text-sm whitespace-nowrap disabled:opacity-60"
+          className="bg-primary text-ink font-extrabold py-2.5 px-4 rounded-xl hover:shadow-lg active:scale-[0.97] transition-all duration-300 text-sm whitespace-nowrap disabled:opacity-60"
         >
           {isSubmitting ? "Submitting..." : "Get Access"}
         </button>

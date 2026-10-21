@@ -7,11 +7,13 @@ import { motion } from "framer-motion";
 type NewsletterFormProps = {
   customFields?: Record<string, string>;
   redirectOnSuccess?: boolean;
+  label?: string;
 };
 
-export default function NewsletterForm({ 
+export default function NewsletterForm({
   customFields,
-  redirectOnSuccess = false 
+  redirectOnSuccess = false,
+  label = "Your email",
 }: NewsletterFormProps) {
   const router = useRouter();
   const [email, setEmail] = useState("");
@@ -70,6 +72,12 @@ export default function NewsletterForm({
 
   return (
     <form onSubmit={handleSubmit} className="w-full">
+      <label
+        htmlFor={`newsletter-email-${label}`}
+        className="block mb-2 text-xs sm:text-sm font-extrabold text-[#5c5c5c]"
+      >
+        {label}
+      </label>
       <div className="flex flex-col gap-3">
         <motion.div
           whileHover={{ scale: 1.01 }}
@@ -77,28 +85,29 @@ export default function NewsletterForm({
           transition={{ type: "spring", stiffness: 400, damping: 25 }}
         >
           <input
+            id={`newsletter-email-${label}`}
             type="email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="Enter your email"
-            className="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base bg-white border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#fcc029] focus:border-transparent transition-all duration-300"
+            className="w-full px-4 sm:px-[18px] py-3 text-sm sm:text-base bg-card border-2 border-[#EFEFE9] rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all duration-300"
             required
           />
         </motion.div>
         <motion.button
           type="submit"
           disabled={status === "loading"}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
+          whileHover={{ scale: 1.02, y: -1 }}
+          whileTap={{ scale: 0.97 }}
           transition={{ type: "spring", stiffness: 400, damping: 25 }}
-          className="w-full px-3 sm:px-4 py-2 sm:py-3 text-sm sm:text-base font-medium text-gray-900 bg-[#fcc029] rounded-lg hover:bg-[#fcc029]/90 active:scale-[0.98] transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full px-3 sm:px-4 py-3 text-sm sm:text-base font-extrabold text-ink bg-primary rounded-2xl hover:shadow-lg transition-shadow duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {status === "loading" ? "Subscribing..." : "Subscribe"}
         </motion.button>
       </div>
 
       {status === "idle" && (
-        <p className="mt-2 text-xs sm:text-sm text-gray-500">
+        <p className="mt-2 text-xs sm:text-sm font-semibold text-ink-faint">
           No spam. Unsubscribe anytime.
         </p>
       )}
@@ -107,7 +116,7 @@ export default function NewsletterForm({
         <motion.p
           initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-2 text-xs sm:text-sm text-green-600"
+          className="mt-2 text-xs sm:text-sm font-bold text-[#2f9e5e]"
         >
           Thanks for subscribing! Check your email.
         </motion.p>
@@ -117,7 +126,7 @@ export default function NewsletterForm({
         <motion.p
           initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
-          className="mt-2 text-xs sm:text-sm text-red-600"
+          className="mt-2 text-xs sm:text-sm font-bold text-[#e0554a]"
         >
           Something went wrong. Please try again.
         </motion.p>

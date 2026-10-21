@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@next/swc-darwin-arm64": "^15.3.2",
     "framer-motion": "^12.15.0",
     "next": "15.3.8",
     "react": "^19.0.0",

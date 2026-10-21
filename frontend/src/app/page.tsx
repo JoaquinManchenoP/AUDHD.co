@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import FadeInSection from "@/components/FadeInSection";
 import NewsletterForm from "@/components/forms/NewsletterForm";
 import BioSectionClient from "@/components/BioSectionClient";
 import { Suspense } from "react";
@@ -103,21 +104,21 @@ async function fetchMainGuides(): Promise<MainGuide[]> {
 function GuidesLoading() {
   return (
     <div className="space-y-4">
-      <p className="font-display text-4xl font-bold text-gray-900">
+      <p className="font-display text-2xl font-semibold text-ink">
         Popular guides
       </p>
       <div className="space-y-3">
         {[1, 2, 3, 4].map((i) => (
           <div
             key={i}
-            className="p-4 md:p-5 bg-white border border-gray-200 rounded-lg animate-pulse"
+            className="p-4 md:p-5 bg-card border-2 border-edge rounded-2xl animate-pulse"
           >
             <div className="flex items-start justify-between">
               <div className="space-y-2 flex-1">
-                <div className="h-5 bg-gray-200 rounded w-3/4"></div>
-                <div className="h-4 bg-gray-200 rounded w-full"></div>
+                <div className="h-5 bg-edge rounded-full w-3/4"></div>
+                <div className="h-4 bg-edge rounded-full w-full"></div>
               </div>
-              <div className="h-6 bg-gray-200 rounded w-6 ml-4"></div>
+              <div className="h-6 bg-edge rounded-full w-6 ml-4"></div>
             </div>
           </div>
         ))}
@@ -160,14 +161,21 @@ function getGuideData(guide: any) {
 async function MainGuides() {
   const guides = await fetchMainGuides();
 
+  const CHIP_COLORS = [
+    "bg-chip-yellow",
+    "bg-chip-coral",
+    "bg-chip-teal",
+    "bg-chip-blue",
+  ];
+
   if (guides.length === 0) {
     return (
       <div className="space-y-4">
-        <h2 className="font-display text-xl font-semibold text-gray-900">
+        <h2 className="font-display text-xl font-semibold text-ink">
           Popular guides
         </h2>
         <div className="text-center py-8">
-          <p className="text-gray-500">Working on it...</p>
+          <p className="text-ink-faint font-semibold">Working on it...</p>
         </div>
       </div>
     );
@@ -175,11 +183,11 @@ async function MainGuides() {
 
   return (
     <div className="space-y-4">
-      <h2 className="font-display text-xl font-semibold text-gray-900">
+      <h2 className="font-display text-xl font-semibold text-ink">
         Popular guides
       </h2>
       <div className="space-y-3">
-        {guides.map((guide) => {
+        {guides.map((guide, guideIndex) => {
           // Add safety checks and debugging
           console.log("🎯 Rendering guide:", guide);
           console.log("   - Guide object:", guide);
@@ -195,25 +203,33 @@ async function MainGuides() {
           const guideData = getGuideData(guide);
 
           const linkHandle = String(guide.slug || guide.id);
+          const chipColor = CHIP_COLORS[guideIndex % CHIP_COLORS.length];
 
           return (
             <Link
               key={linkHandle}
               href={`/guides/${linkHandle}`}
-              className="block group p-4 md:p-5 bg-white border border-gray-200 rounded-lg hover:border-[#fcc029]/30 hover:shadow-lg active:scale-98 active:shadow-sm active:border-[#fcc029] transition-all duration-300"
+              className={`block group p-4 md:p-5 bg-card border-2 border-edge rounded-2xl hover:border-primary hover:shadow-card hover:-translate-y-0.5 active:scale-[0.98] active:shadow-none transition-all duration-300`}
             >
-              <div className="flex items-start justify-between">
-                <div className="space-y-2">
-                  <h3 className="font-display text-lg font-semibold text-gray-900 group-hover:text-[#fcc029] transition-colors">
-                    {guide.guideTitle || guideData.title}
-                  </h3>
-                  <p className="text-gray-600 text-sm">
-                    {guide.guideCardDescription || guideData.description}
-                  </p>
+              <div className="flex items-center gap-4">
+                <div
+                  className={`hidden sm:flex w-11 h-11 shrink-0 rounded-xl ${chipColor} items-center justify-center text-lg`}
+                >
+                  📘
                 </div>
-                <span className="text-[#fcc029] text-xl inline-block motion-safe:animate-[float_3s_ease-in-out_infinite] group-hover:text-2xl group-hover:animate-none group-hover:translate-x-2 group-hover:-translate-y-1 group-active:translate-x-3 group-active:scale-90 transition-all duration-300">
-                  →
-                </span>
+                <div className="flex-1 flex items-start justify-between gap-4">
+                  <div className="space-y-1.5">
+                    <h3 className="font-display text-lg font-semibold text-ink group-hover:text-primary-deep transition-colors">
+                      {guide.guideTitle || guideData.title}
+                    </h3>
+                    <p className="text-ink-soft text-sm font-medium">
+                      {guide.guideCardDescription || guideData.description}
+                    </p>
+                  </div>
+                  <span className="text-ink text-xl inline-block group-hover:translate-x-1.5 group-active:translate-x-2 group-active:scale-90 transition-transform duration-300 shrink-0">
+                    →
+                  </span>
+                </div>
               </div>
             </Link>
           );
@@ -275,29 +291,34 @@ export default async function Home() {
         <div className="flex flex-col md:flex-row md:gap-16 lg:gap-24">
           {/* Main Content */}
           <div className="flex-1 max-w-[520px]">
-            <div className="space-y-6 sm:space-y-8 md:space-y-16">
+            <div className="space-y-10 sm:space-y-12 md:space-y-16">
               {/* Main Content Section */}
-              <div>
-                <h1 className="font-display text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl leading-tight font-bold text-gray-900">
-                  The Autism & ADHD Perspective
-                  <span className="text-primary block mt-1"></span>
+              <FadeInSection>
+                <div className="inline-flex items-center gap-2 bg-chip-yellow w-fit px-3.5 py-1.5 rounded-full font-extrabold text-xs text-ink mb-4">
+                  🧠 For the Autistic &amp; ADHD brain
+                </div>
+                <h1 className="font-display text-2xl xs:text-3xl sm:text-4xl md:text-5xl leading-[1.1] font-bold text-ink">
+                  The{" "}
+                  <span className="highlight-marker inline-block">
+                    Autism &amp; ADHD
+                  </span>{" "}
+                  Perspective
                 </h1>
-                <div className="mt-3 sm:mt-4 md:mt-6">
-                  <p className="text-md xs:text-base sm:text-md md:text-lg text-gray-700">
+                <div className="mt-4 sm:mt-5">
+                  <p className="text-md xs:text-base sm:text-md md:text-lg text-ink-soft font-medium max-w-[440px]">
                     A weekley newsletter with practical strategies and tools for
                     living with ADHD and Autism based on what I’ve tried, what’s
                     worked, and the mistakes I’ve learned from.
                   </p>
                 </div>
 
-                <div className="mt-4 sm:mt-6 md:mt-8">
-                  <p className="mb-2 text-base sm:text-lg font-bold">
-                    {" "}
+                <div className="mt-6 sm:mt-8">
+                  <p className="mb-2 text-base sm:text-lg font-extrabold text-ink font-display">
                     Join here it's free:
                   </p>
                   <NewsletterForm />
                 </div>
-              </div>
+              </FadeInSection>
 
               {/* Bio Section on Mobile */}
               <div className="md:hidden">
@@ -305,21 +326,11 @@ export default async function Home() {
               </div>
 
               {/* Popular Guides - Now Dynamic from Strapi */}
-              <Suspense fallback={<GuidesLoading />}>
-                <MainGuides />
-              </Suspense>
-
-              {/* Enhanced Newsletter Section */}
-              <div className="mt-12 pt-12 border-t border-gray-100">
-                <div className="md:text-center space-y-6">
-                  {/* <h2 className="font-display text-[32px] leading-tight md:text-4xl font-bold text-gray-900">
-                    Join 5,000+ People Getting
-                    <span className="block mt-1">
-                      Weekly Neurodivergent Insights
-                    </span>
-                  </h2> */}
-                </div>
-              </div>
+              <FadeInSection delay={0.1}>
+                <Suspense fallback={<GuidesLoading />}>
+                  <MainGuides />
+                </Suspense>
+              </FadeInSection>
             </div>
           </div>
 

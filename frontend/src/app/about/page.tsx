@@ -10,18 +10,27 @@ export default function AboutPage() {
     <div className="max-w-[1050px] mx-auto">
       <div className="max-w-[650px] mx-auto px-4 py-8 md:py-16 flex flex-col items-center">
         {/* Title */}
-        <div className="relative mb-12 md:mb-16 w-full text-center">
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold">
-            About
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+          className="mb-12 md:mb-16 w-full text-center"
+        >
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold text-ink">
+            <span className="highlight-marker">About</span>
           </h1>
-          <div className="absolute left-1/2 -translate-x-1/2 bottom-0 transform translate-y-2">
-            <div className="h-2 md:h-3 bg-[#fcc029] rounded-sm w-[180px] transform -rotate-1 blur-[0.5px]"></div>
-          </div>
-        </div>
+        </motion.div>
 
         {/* Content */}
-        <div className="space-y-6 text-lg max-w-[550px]">
-          <p>Hey there</p>
+        <motion.div
+          initial={{ opacity: 0, y: 10 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+          className="space-y-6 text-lg text-ink-soft font-medium max-w-[550px]"
+        >
+          <p className="font-display text-xl font-semibold text-ink">
+            Hey there
+          </p>
           <p>
             I’m JJ. For most of my life, I felt like I was always struggling,
             socially, academically, emotionally. Everything just seemed so hard.
@@ -47,7 +56,7 @@ export default function AboutPage() {
             ever been. And now I share what I have learned so others with the
             same struggles can find an easier way.
           </p>
-        </div>
+        </motion.div>
       </div>
 
       {/* Newsletter - Desktop */}
@@ -56,28 +65,30 @@ export default function AboutPage() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="bg-white border border-gray-100 shadow-lg rounded-xl overflow-hidden"
+          className="bg-white border-2 border-edge shadow-card rounded-[22px] overflow-hidden"
         >
-          <div className="bg-gradient-to-r from-[#fcc029]/10 via-[#fcc029]/5 to-transparent p-6">
-            <p className="text-base font-medium text-gray-900 mb-3">
+          <div className="bg-chip-yellow p-6">
+            <p className="text-base font-bold text-ink mb-3">
               Get weekly strategies and lessons on ADHD and Autism straight to
               your inbox.
             </p>
-            <p>Join here! (It's free)</p>
+            <p className="text-sm font-semibold text-ink-soft mb-2">
+              Join here! (It's free)
+            </p>
             <NewsletterForm />
           </div>
         </motion.div>
       </div>
 
       {/* Newsletter - Mobile */}
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white shadow-lg border-t border-gray-100 p-4 z-10">
+      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-white shadow-float border-t-2 border-edge p-4 z-10">
         <motion.div
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
-          className="bg-gradient-to-r from-[#fcc029]/10 via-[#fcc029]/5 to-transparent p-4"
+          className="bg-chip-yellow rounded-2xl p-4"
         >
-          <p className="text-base font-medium text-gray-900 mb-3">
+          <p className="text-base font-bold text-ink mb-3">
             Get weekly strategies and lessons on ADHD and Autism straight to
             your inbox.
           </p>
